@@ -84,7 +84,7 @@ pipeline {
                 // Authenticate with AWS using Jenkins credentials
                 withAWS(region: 'us-east-1', credentials: "aws-creds-${env.env_name}"){
                 // Move into Helm chart directory
-                    dir('catalogue-deploy/helm') {
+                    dir('helm') {
                         sh """
                             # Update kubeconfig for the target EKS cluster
                             # Example: expense-dev, expense-qa, expense-prod
